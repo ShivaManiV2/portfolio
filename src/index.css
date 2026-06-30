@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 60 9% 96%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 60 9% 96%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 60 9% 96%;
+
+    --primary: 210 65% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 60 9% 96%;
+
+    --muted: 0 0% 13%;
+    --muted-foreground: 40 5% 65%;
+
+    --accent: 210 65% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --neon-cyan: 210 65% 62%;
+    --neon-purple: 210 65% 62%;
+    --neon-blue: 210 65% 62%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 60 9% 96%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 11%;
+    --ring: 210 65% 62%;
+
+    --radius: 1rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(210 70% 65%), hsl(220 60% 50%));
+    --gradient-glow: radial-gradient(circle at center, hsl(210 65% 62% / 0.3), transparent 70%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 9% / 0.85), hsl(0 0% 5% / 0.65));
+    --gradient-text: linear-gradient(135deg, hsl(210 75% 72%), hsl(220 65% 58%));
+
+    --shadow-neon: 0 10px 40px hsl(210 65% 62% / 0.35), 0 0 0 1px hsl(210 65% 62% / 0.15);
+    --shadow-purple: 0 10px 40px hsl(210 65% 62% / 0.3);
+    --shadow-card: 0 12px 40px hsl(0 0% 0% / 0.6);
+    --shadow-glow-hover: 0 0 24px hsl(210 70% 65% / 0.55), 0 0 48px hsl(210 70% 65% / 0.3);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(0 0% 8% / 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+  .glass-strong {
+    background: hsl(0 0% 7% / 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border));
+  }
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .glow-cyan {
+    box-shadow: var(--shadow-neon);
+  }
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.6);
+  }
+  .hover-glow {
+    transition: box-shadow 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+  }
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow-hover);
+    filter: brightness(1.05);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.07) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .dot-bg {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .ticker-text {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px hsl(var(--foreground) / 0.12);
+  }
+  .neon-border {
+    position: relative;
+  }
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-primary);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .neon-border:hover::before {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
