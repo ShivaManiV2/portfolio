@@ -39,7 +39,7 @@ const Hero = () => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="font-display font-extrabold leading-[0.85] tracking-tighter mb-10 text-[clamp(2.75rem,13vw,11rem)] text-center break-words"
         >
-          <span className="inline-block">SHIVAMANI<span className="text-primary">.</span></span>
+          <span className="inline-block">SHIVAMANITEJA<span className="text-primary">.</span></span>
           <br className="md:hidden" />
           <span className="md:ml-6 inline-block">BOINI</span>
         </motion.h1>
